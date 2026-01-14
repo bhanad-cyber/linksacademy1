@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINKS Academy | Connect to the Future</title>
+    
+    <!-- Fonts: Cairo (Arabic) & Poppins (English) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & THEME --- */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #3b82f6; /* Blue */
+            --accent-eng: #06b6d4; /* Cyan - Engineering */
+            --accent-art: #f43f5e; /* Rose - Arts */
+            --accent-dev: #f59e0b; /* Amber - Human Dev */
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-en: 'Poppins', sans-serif;
+            --font-ar: 'Cairo', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- GLOBAL RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-en);
+            overflow-x: hidden;
+            transition: direction 0.3s;
+        }
+
+        body.rtl {
+            direction: rtl;
+            font-family: var(--font-ar);
+            text-align: right;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- GRADIENT BACKGROUND --- */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.15), transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.15), transparent 40%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #fff, var(--accent-eng));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .nav-links a:hover { opacity: 1; color: var(--accent-eng); }
+
+        .nav-actions { display: flex; gap: 1rem; align-items: center; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent-eng));
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5); }
+
+        .lang-toggle {
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- HERO SECTION (3D) --- */
+        #hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            pointer-events: none; /* Let clicks pass to 3D */
+        }
+
+        .hero-content > * { pointer-events: auto; }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            border: 1px solid var(--accent-eng);
+            color: var(--accent-eng);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: capitalize;
+        }
+
+        .highlight { color: var(--accent-eng); }
+
+        p.hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* --- DOMAINS SECTION --- */
+        section { padding: 5rem 5%; position: relative; z-index: 10; }
+
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .section-header span { color: var(--accent-dev); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--card-color, #fff);
+        }
+
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--card-color);
+        }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .card ul { margin-top: 1rem; }
+        .card li { margin-bottom: 0.5rem; color: var(--text-dim); display: flex; align-items: center; gap: 0.5rem; }
+        .card li i { font-size: 0.7rem; color: var(--card-color); }
+
+        /* --- PRODUCTS & SERVICES --- */
+        .service-row {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        body.rtl .service-row { flex-direction: row-reverse; }
+
+        .service-img {
+            flex: 1;
+            height: 300px;
+            background: linear-gradient(45deg, #1e293b, #334155);
+            border-radius: 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            color: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+        }
+
+        .service-content { flex: 1; }
+
+        /* --- AI ASSISTANT --- */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        body.rtl .ai-assistant { right: auto; left: 30px; flex-direction: row-reverse; }
+
+        .ai-bubble {
+            background: white;
+            color: #0f172a;
+            padding: 1rem;
+            border-radius: 15px 15px 0 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            max-width: 250px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+        
+        body.rtl .ai-bubble { border-radius: 15px 15px 15px 0; }
+
+        .ai-bubble.show { opacity: 1; transform: translateY(0); }
+
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-eng), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #020617;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .footer-logo { font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 1rem; display: block;}
+        .footer-links h4 { color: white; margin-bottom: 1.5rem; }
+        .footer-links ul li { margin-bottom: 0.8rem; color: var(--text-dim); font-size: 0.9rem; }
+        .footer-links ul li:hover { color: var(--accent-eng); cursor: pointer; }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+            .service-row { flex-direction: column !important; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="">
+
+    <!-- Background Glow -->
+    <div class="bg-glow"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">LINKS Academy</div>
+        <div class="nav-links">
+            <a href="#hero" data-i18n="nav_home">Home</a>
+            <a href="#about" data-i18n="nav_about">About</a>
+            <a href="#domains" data-i18n="nav_courses">Courses</a>
+            <a href="#services" data-i18n="nav_services">Services</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <div class="lang-toggle" onclick="toggleLanguage()">
+                <i class="fas fa-globe"></i>
+                <span id="lang-text">العربية</span>
+            </div>
+            <a href="#" class="btn-primary" data-i18n="btn_join">Join Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Canvas -->
+    <div id="hero">
+        <div id="canvas-container"></div>
+        <div class="hero-content">
+            <div class="hero-badge" data-i18n="hero_badge">Elevate Your Skills</div>
+            <h1 data-i18n="hero_title">Connect Knowledge to <span class="highlight">Professional Growth</span></h1>
+            <p class="hero-desc" data-i18n="hero_desc">
+                LINKS Academy bridges the gap between academic theory and real-world application in Engineering, Arts, and Human Development.
+            </p>
+            <a href="#domains" class="btn-primary" style="display:inline-block;" data-i18n="hero_cta">Explore Courses</a>
+        </div>
+    </div>
+
+    <!-- Core Domains -->
+    <section id="domains">
+        <div class="section-header">
+            <span data-i18n="sec_domains_sub">Our Expertise</span>
+            <h2 data-i18n="sec_domains_title">Specialized Training Domains</h2>
+        </div>
+        
+        <div class="grid-3">
+            <!-- Engineering Card -->
+            <div class="card" style="--card-color: var(--accent-eng)">
+                <div class="card-icon"><i class="fas fa-drafting-compass"></i></div>
+                <h3 data-i18n="dom_eng_title">Engineering</h3>
+                <p data-i18n="dom_eng_desc">Master technical skills with industry-standard certification prep.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> <span data-i18n="eng_1">Contract Management</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="eng_2">Quantity Surveying</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="eng_3">Road Design</span></li>
+                </ul>
+            </div>
+
+            <!-- Arts Card -->
+            <div class="card" style="--card-color: var(--accent-art)">
+                <div class="card-icon"><i class="fas fa-palette"></i></div>
+                <h3 data-i18n="dom_art_title">Arts & Creative</h3>
+                <p data-i18n="dom_art_desc">Unleash your creativity with professional guidance.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> <span data-i18n="art_1">Arabic Calligraphy</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="art_2">Technical Drawing</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="art_3">Crochet & Crafts</span></li>
+                </ul>
+            </div>
+
+            <!-- Human Dev Card -->
+            <div class="card" style="--card-color: var(--accent-dev)">
+                <div class="card-icon"><i class="fas fa-brain"></i></div>
+                <h3 data-i18n="dom_dev_title">Human Development</h3>
+                <p data-i18n="dom_dev_desc">Soft skills and leadership for the modern workplace.</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> <span data-i18n="dev_1">Leadership</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="dev_2">Communication</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="dev_3">Career Planning</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Products & Services -->
+    <section id="services">
+        <div class="section-header">
+            <span data-i18n="sec_prod_sub">Digital Solutions</span>
+            <h2 data-i18n="sec_prod_title">Professional Services</h2>
+        </div>
+
+        <div class="service-row">
+            <div class="service-img">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <div class="service-content">
+                <h3 style="font-size:2rem; margin-bottom:1rem;" data-i18n="serv_cv_title">CV & Portfolios</h3>
+                <p style="color:var(--text-dim); margin-bottom:1.5rem;" data-i18n="serv_cv_desc">
+                    Stand out in the job market with a professionally designed CV and a personal portfolio website. We build your digital identity to reflect your true potential.
+                </p>
+                <a href="#" style="color:var(--accent-eng); font-weight:600;" data-i18n="read_more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="service-row" style="flex-direction:row-reverse">
+            <div class="service-img" style="border-color: var(--accent-art)">
+                <i class="fas fa-chart-pie" style="color: var(--accent-art)"></i>
+            </div>
+            <div class="service-content">
+                <h3 style="font-size:2rem; margin-bottom:1rem;" data-i18n="serv_ppt_title">High-End Presentations</h3>
+                <p style="color:var(--text-dim); margin-bottom:1.5rem;" data-i18n="serv_ppt_desc">
+                    We design compelling presentations for engineers, executives, and educators. Turn complex data into visual stories that persuade and inform.
+                </p>
+                <a href="#" style="color:var(--accent-art); font-weight:600;" data-i18n="read_more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="footer-logo">LINKS Academy</a>
+                <p style="color:var(--text-dim); line-height:1.6; margin-bottom:1rem;" data-i18n="footer_about">
+                    The premier destination for professional training and digital services. Connecting Arts, Engineering, and Growth.
+                </p>
+                <div style="display:flex; gap:1rem;">
+                    <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="nav_courses">Courses</h4>
+                <ul>
+                    <li data-i18n="dom_eng_title">Engineering</li>
+                    <li data-i18n="dom_art_title">Arts</li>
+                    <li data-i18n="dom_dev_title">Development</li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="nav_services">Services</h4>
+                <ul>
+                    <li data-i18n="serv_cv_title">CV Design</li>
+                    <li>Websites</li>
+                    <li>Presentations</li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="nav_contact">Contact</h4>
+                <ul>
+                    <li>info@linksacademy.com</li>
+                    <li>+962 79 000 0000</li>
+                    <li>Amman, Jordan</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 LINKS Academy. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- AI Assistant UI -->
+    <div class="ai-assistant">
+        <div class="ai-bubble" id="ai-msg">
+            <span data-i18n="ai_welcome">Hello! I'm LinkBot. How can I help you choose a course today?</span>
+        </div>
+        <div class="ai-avatar" onclick="toggleAiChat()">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+
+    <!-- Scripts: Three.js & Logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // --- TRANSLATION DATA ---
+        const translations = {
+            en: {
+                nav_home: "Home", nav_about: "About", nav_courses: "Courses", nav_services: "Services", nav_contact: "Contact", btn_join: "Join Now",
+                hero_badge: "Elevate Your Skills",
+                hero_title: "Connect Knowledge to <span class='highlight'>Professional Growth</span>",
+                hero_desc: "LINKS Academy bridges the gap between academic theory and real-world application in Engineering, Arts, and Human Development.",
+                hero_cta: "Explore Courses",
+                sec_domains_sub: "Our Expertise", sec_domains_title: "Specialized Training Domains",
+                dom_eng_title: "Engineering", dom_eng_desc: "Master technical skills with industry-standard certification prep.",
+                eng_1: "Contract Management", eng_2: "Quantity Surveying", eng_3: "Road Design",
+                dom_art_title: "Arts & Creative", dom_art_desc: "Unleash your creativity with professional guidance.",
+                art_1: "Arabic Calligraphy", art_2: "Technical Drawing", art_3: "Crochet & Crafts",
+                dom_dev_title: "Human Development", dom_dev_desc: "Soft skills and leadership for the modern workplace.",
+                dev_1: "Leadership", dev_2: "Communication", dev_3: "Career Planning",
+                sec_prod_sub: "Digital Solutions", sec_prod_title: "Professional Services",
+                serv_cv_title: "CV & Portfolios", serv_cv_desc: "Stand out in the job market with a professionally designed CV and a personal portfolio website.",
+                serv_ppt_title: "High-End Presentations", serv_ppt_desc: "We design compelling presentations for engineers, executives, and educators.",
+                read_more: "Learn More",
+                footer_about: "The premier destination for professional training and digital services. Connecting Arts, Engineering, and Growth.",
+                ai_welcome: "Hello! I'm LinkBot. How can I help you choose a course today?"
+            },
+            ar: {
+                nav_home: "الرئيسية", nav_about: "من نحن", nav_courses: "الدورات", nav_services: "خدماتنا", nav_contact: "تواصل معنا", btn_join: "انضم الآن",
+                hero_badge: "طور مهاراتك",
+                hero_title: "اربط المعرفة <span class='highlight'>بالنمو المهني</span>",
+                hero_desc: "أكاديمية لينكس هي الجسر بين النظرية الأكاديمية والتطبيق العملي في الهندسة، الفنون، والتنمية البشرية.",
+                hero_cta: "تصفح الدورات",
+                sec_domains_sub: "خبراتنا", sec_domains_title: "مجالات التدريب المتخصصة",
+                dom_eng_title: "الهندسة", dom_eng_desc: "أتقن المهارات التقنية مع تحضير لشهادات معتمدة.",
+                eng_1: "إدارة العقود", eng_2: "حساب الكميات", eng_3: "تصميم الطرق",
+                dom_art_title: "الفنون والإبداع", dom_art_desc: "أطلق العنان لإبداعك بتوجيه احترافي.",
+                art_1: "الخط العربي", art_2: "الرسم الهندسي", art_3: "الكروشيه والحرف",
+                dom_dev_title: "التنمية البشرية", dom_dev_desc: "المهارات الناعمة والقيادة لسوق العمل الحديث.",
+                dev_1: "القيادة", dev_2: "مهارات التواصل", dev_3: "التخطيط الوظيفي",
+                sec_prod_sub: "حلول رقمية", sec_prod_title: "خدمات احترافية",
+                serv_cv_title: "السير الذاتية والبورتفوليو", serv_cv_desc: "تميز في سوق العمل بسيرة ذاتية مصممة باحترافية وموقع شخصي يعرض أعمالك.",
+                serv_ppt_title: "عروض تقديمية", serv_ppt_desc: "نصمم عروضاً مقنعة للمهندسين والتنفيذيين، نحول البيانات المعقدة لقصص بصرية.",
+                read_more: "المزيد من التفاصيل",
+                footer_about: "وجهتك الأولى للتدريب الاحترافي والخدمات الرقمية. نربط الفنون، الهندسة، والنمو.",
+                ai_welcome: "مرحباً! أنا المساعد الذكي. كيف يمكنني مساعدتك في اختيار دورة اليوم؟"
+            }
+        };
+
+        // --- LANGUAGE TOGGLE LOGIC ---
+        let currentLang = 'en';
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.body.classList.toggle('rtl');
+            document.getElementById('lang-text').innerText = currentLang === 'en' ? 'العربية' : 'English';
+            
+            // Update text content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key]; // innerHTML to allow spans
+                }
+            });
+        }
+
+        // --- AI CHAT TOGGLE ---
+        setTimeout(() => { document.getElementById('ai-msg').classList.add('show'); }, 2000);
+        function toggleAiChat() {
+            document.getElementById('ai-msg').classList.toggle('show');
+        }
+
+        // --- 3D SCENE SETUP (THREE.JS) ---
+        const init3D = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            
+            // Camera
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            const pointLight = new THREE.PointLight(0xffffff, 1);
+            pointLight.position.set(10, 10, 10);
+            scene.add(pointLight);
+            const purpleLight = new THREE.PointLight(0x06b6d4, 2);
+            purpleLight.position.set(-5, -5, 5);
+            scene.add(purpleLight);
+
+            // Group to hold objects
+            const group = new THREE.Group();
+            scene.add(group);
+
+            // 1. Engineering (Cube / Wireframe structure)
+            const geoEng = new THREE.BoxGeometry(1.2, 1.2, 1.2);
+            const matEng = new THREE.MeshStandardMaterial({ 
+                color: 0x06b6d4, 
+                roughness: 0.3, 
+                metalness: 0.8,
+                wireframe: false 
+            });
+            const engMesh = new THREE.Mesh(geoEng, matEng);
+            engMesh.position.set(-2.5, 0, 0);
+            group.add(engMesh);
+
+            // 2. Arts (Icosahedron / Creative shape)
+            const geoArt = new THREE.IcosahedronGeometry(0.9, 0);
+            const matArt = new THREE.MeshStandardMaterial({ 
+                color: 0xf43f5e, 
+                roughness: 0.4, 
+                emissive: 0x550000 
+            });
+            const artMesh = new THREE.Mesh(geoArt, matArt);
+            artMesh.position.set(0, 1.5, -1);
+            group.add(artMesh);
+
+            // 3. Human Dev (Sphere / Soft shape)
+            const geoDev = new THREE.SphereGeometry(0.8, 32, 32);
+            const matDev = new THREE.MeshStandardMaterial({ 
+                color: 0xf59e0b, 
+                roughness: 0.2, 
+                metalness: 0.5 
+            });
+            const devMesh = new THREE.Mesh(geoDev, matDev);
+            devMesh.position.set(2.5, -0.5, 0);
+            group.add(devMesh);
+
+            // Connecting Lines (The "LINKS")
+            const points = [];
+            points.push(new THREE.Vector3(-2.5, 0, 0));
+            points.push(new THREE.Vector3(0, 1.5, -1));
+            points.push(new THREE.Vector3(2.5, -0.5, 0));
+            points.push(new THREE.Vector3(-2.5, 0, 0)); // Loop back
+            
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2 });
+            const lines = new THREE.Line(lineGeo, lineMat);
+            group.add(lines);
+
+            // Animation Loop
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                // Rotate individual objects
+                engMesh.rotation.x += 0.01;
+                engMesh.rotation.y += 0.01;
+                
+                artMesh.rotation.x -= 0.01;
+                artMesh.rotation.z += 0.01;
+
+                devMesh.position.y = -0.5 + Math.sin(Date.now() * 0.002) * 0.2; // Float effect
+
+                // Rotate entire system slightly with mouse interaction logic
+                group.rotation.y += 0.002;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Mouse Interaction (Parallax)
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) * 2 - 1;
+                const y = -(e.clientY / window.innerHeight) * 2 + 1;
+                
+                gsap.to(group.rotation, {
+                    x: y * 0.2,
+                    y: x * 0.2 + (group.rotation.y), // Add to existing rotation
+                    duration: 1
+                });
+            });
+        };
+
+        // Initialize 3D when loaded
+        window.addEventListener('DOMContentLoaded', init3D);
+
+    </script>
+</body>
+</html>
